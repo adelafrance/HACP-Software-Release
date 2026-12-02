@@ -5,7 +5,6 @@ Standalone, ready-to-run customer distribution of the **HACP-PV Polarimeter Oper
 ### Quick Download
 👉 **[Download Latest Release (v2.5.0)](https://github.com/adelafrance/HACP-Software-Release/releases/latest)**
 - **Windows 10/11 (x64)**: Download `HACP-Field-v2.5.0-windows-amd64-py312.zip`, extract all, and double-click `Start_HACP.bat`.
-- **macOS (Apple Silicon)**: Download `HACP-Field-v2.5.0-macos-arm64-py312.zip`, extract, and double-click `Start_HACP.command`.
 - **Setup Manual (PDF)**: `CUSTOMER_INSTALL_GUIDE.pdf` (included inside the zip and attached to the release).
 
 ---
@@ -21,10 +20,12 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 2. Run the installer with standard **Camera / USB3 Vision Driver + Python GenTL** options enabled.
 3. Reboot Windows if prompted so the `GENICAM_GENTL64_PATH` environment variable and USB3 Vision driver register cleanly.
 
-### B. PEAK-System CAN Bus Driver (for Nanotec Motor Controllers)
-1. Download the **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** from PEAK-System:
+### B. PEAK-System CAN Bus Driver & Nanotec NanoLib (Motor Controllers)
+1. **PEAK CAN Driver**: Download **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** and install with **PCAN-Basic** checked:
    https://www.peak-system.com/quick/DrvSetup
-2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver).
+2. **Nanotec NanoLib Python Library**: Download the **NanoLib (Python)** `.zip` package for Windows from Nanotec:
+   https://en.nanotec.com/products/9929-nanolib
+   Leave the downloaded `nanolib_python_*.zip` in your Windows `Downloads` folder (or drop it into the `HACP-Field\drivers\` folder) — `Start_HACP.bat` automatically detects it and installs the matching Python 3.12 wheel on launch.
 
 ### C. Omicron LuxX Laser (USB Serial)
 - Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
@@ -66,4 +67,14 @@ All runtime databases, configuration overrides, and captured images are stored i
 - `data/hacp_metadata.sqlite` — Measurement & telemetry database.
 - `data/active/` — Raw polarimetric session image folders.
 
-> **Tip for Future Software Updates:** Keep your `data/` folder intact when replacing the `app/` folder so all historical sessions and settings are preserved automatically.
+---
+
+## 4. Updating to a Newer Version
+
+Because your Python environment (`.venv/`) and local data (`data/`) live alongside the application files rather than inside `app/`, updating takes only a few seconds and does not require re-downloading Python packages:
+
+1. **Close HACP**: Click the **`X` (Close)** button on the HACP application window so no files are in use.
+2. **Extract the New Release**: Extract the updated `.zip` archive into a temporary folder (for example, inside `Downloads`).
+3. **Copy Contents Into Your Existing Folder**: Open the newly extracted `HACP-Field` folder, select **the items inside it** (`app`, `bootstrap.py`, `requirements-customer.txt`, `Start_HACP`, `CUSTOMER_INSTALL_GUIDE.pdf`), and copy/paste them **into** your existing `HACP-Field` folder — click **Replace** when prompted.
+   - *(macOS note: Copy the **items inside** `HACP-Field` into your existing `HACP-Field` folder rather than replacing the outer folder itself in Finder, so `data/` and `.venv/` remain untouched.)*
+4. **Launch Normally**: Double-click `Start_HACP.bat` (Windows) or `Start_HACP.command` (macOS). Your saved settings, historical sessions, and `.venv` environment are preserved automatically.
