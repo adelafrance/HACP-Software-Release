@@ -1,1 +1,69 @@
-# HACP-Software-Release
+# HACP-PV Polarimeter Operational Software (v2.5.0)
+
+Standalone, ready-to-run customer distribution of the **HACP-PV Polarimeter Operational Dashboard & Hardware Controller**.
+
+### Quick Download
+👉 **[Download Latest Release (v2.5.0)](https://github.com/adelafrance/HACP-Software-Release/releases/latest)**
+- **Windows 10/11 (x64)**: Download `HACP-Field-v2.5.0-windows-amd64-py312.zip`, extract all, and double-click `Start_HACP.bat`.
+- **macOS (Apple Silicon)**: Download `HACP-Field-v2.5.0-macos-arm64-py312.zip`, extract, and double-click `Start_HACP.command`.
+- **Setup Manual (PDF)**: `CUSTOMER_INSTALL_GUIDE.pdf` (included inside the zip and attached to the release).
+
+---
+
+
+## 1. System Prerequisites (Windows Instrument PC)
+
+Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) PC, install the two vendor hardware drivers below. *(If you only want to run in **Simulation Mode** first, you can skip directly to Section 2.)*
+
+### A. Allied Vision Camera Driver (Vimba X SDK)
+1. Download **Vimba X SDK for Windows (64-bit)** from Allied Vision:
+   https://www.alliedvision.com/en/products/software/vimba-x-sdk/
+2. Run the installer with standard **Camera / USB3 Vision Driver + Python GenTL** options enabled.
+3. Reboot Windows if prompted so the `GENICAM_GENTL64_PATH` environment variable and USB3 Vision driver register cleanly.
+
+### B. PEAK-System CAN Bus Driver (for Nanotec Motor Controllers)
+1. Download the **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** from PEAK-System:
+   https://www.peak-system.com/quick/DrvSetup
+2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver).
+
+### C. Omicron LuxX Laser (USB Serial)
+- Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
+
+### D. LibreHardwareMonitor (PC CPU / RAM / SSD Thermal Telemetry)
+1. Download the latest **LibreHardwareMonitor** `.zip` from:
+   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
+2. Extract to e.g. `C:\LibreHardwareMonitor\` and launch **`LibreHardwareMonitor.exe`** (approve Administrator prompt so hardware sensors can be read).
+3. In the top menu bar, enable:
+   - **Options → Remote Web Server → Run** *(listens locally on `http://localhost:8085`)*
+   - **Options → Minimize To Tray** & **Options → Run On Windows Startup**
+
+### E. Python Runtime (Automatic or Manual)
+- On first launch, `Start_HACP.bat` (Windows) or `Start_HACP.command` (macOS) automatically sets up an isolated `.venv` using **Python 3.12** and installs all required Python packages (requires internet access on the **first run only**).
+- If your PC blocks PowerShell bootstrap scripts, install **Python 3.12 (64-bit)** manually from https://www.python.org/downloads/release/python-3128/ (check **"Add python.exe to PATH"**), then launch `Start_HACP.bat`.
+
+---
+
+## 2. Launching & Closing the Software
+
+### Windows
+1. Extract this `.zip` archive to a permanent folder with write permissions (for example `C:\HACP-Field\` — avoid running directly from inside an unextracted Zip preview window).
+2. **Double-click `Start_HACP.bat`**.
+   - On the very first launch, it creates `.venv\` and downloads Python packages (~1–2 minutes).
+   - It runs a **Hardware & Driver Preflight Check** (`[OK]` / `[WARN]`) and opens the **HACP-PV Polarimeter** standalone desktop application window.
+3. **To Close**: Simply click the **`X` (Close)** button on the HACP application window and confirm. This automatically powers down the laser, closes the shutter, releases motor/camera drivers, and stops the background server cleanly.
+
+### macOS (Simulation / Testing / Inspection)
+1. Extract the `.zip` archive.
+2. **Double-click `Start_HACP.command`** (if macOS asks for confirmation the first time, right-click `Start_HACP.command` → **Open**).
+3. The standalone **HACP-PV Polarimeter** desktop window will open automatically. In the **Configuration** tab, enable **Simulation Mode** to run full virtualized instrument sequences. Close the window (`Cmd + Q` or red close button) to shut down cleanly.
+
+---
+
+## 3. Data & Configuration Storage
+
+All runtime databases, configuration overrides, and captured images are stored inside the `data/` folder next to `Start_HACP`:
+- `data/user_config.json` — Saved UI settings (campaign name, COM port, exposure, sequences, Simulation Mode).
+- `data/hacp_metadata.sqlite` — Measurement & telemetry database.
+- `data/active/` — Raw polarimetric session image folders.
+
+> **Tip for Future Software Updates:** Keep your `data/` folder intact when replacing the `app/` folder so all historical sessions and settings are preserved automatically.
