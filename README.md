@@ -5,6 +5,7 @@ Standalone, ready-to-run customer distribution of the **HACP-PV Polarimeter Oper
 ### Quick Download
 👉 **[Download Latest Release (v2.5.0)](https://github.com/adelafrance/HACP-Software-Release/releases/latest)**
 - **Windows 10/11 (x64)**: Download `HACP-Field-v2.5.0-windows-amd64-py312.zip`, extract all, and double-click `Start_HACP.bat`.
+- **macOS (Apple Silicon)**: Download `HACP-Field-v2.5.0-macos-arm64-py312.zip`, extract, and double-click `Start_HACP.command`.
 - **Setup Manual (PDF)**: `CUSTOMER_INSTALL_GUIDE.pdf` (included inside the zip and attached to the release).
 
 ---
@@ -55,7 +56,7 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 
 ### macOS (Simulation / Testing / Inspection)
 1. Extract the `.zip` archive.
-2. **Double-click `Start_HACP.command`** (if macOS asks for confirmation the first time, right-click `Start_HACP.command` → **Open**).
+2. **Double-click `Start_HACP.command`**. *(Note: For files downloaded from a web browser, macOS Gatekeeper may block the first launch — click **Done**, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to `Start_HACP.command`.)*
 3. The standalone **HACP-PV Polarimeter** desktop window will open automatically. In the **Configuration** tab, enable **Simulation Mode** to run full virtualized instrument sequences. Close the window (`Cmd + Q` or red close button) to shut down cleanly.
 
 ---
