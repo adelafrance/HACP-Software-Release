@@ -5,7 +5,11 @@ Standalone, ready-to-run customer distribution of the **HACP-PV Polarimeter Oper
 ### Quick Download
 👉 **[Download Latest Release (v2.5.0)](https://github.com/adelafrance/HACP-Software-Release/releases/latest)**
 - **Windows 10/11 (x64)**: Download `HACP-Field-v2.5.0-windows-amd64-py312.zip`, extract all, and double-click `Start_HACP.bat`.
-- **macOS (Apple Silicon)**: Download `HACP-Field-v2.5.0-macos-arm64-py312.zip`, extract, and double-click `Start_HACP.command`.
+- **macOS (Apple Silicon — 1-Line Install, No Gatekeeper Prompt)**:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/adelafrance/HACP-Software-Release/main/install-macos.sh | bash
+  ```
+  *(Or download `HACP-Field-v2.5.0-macos-arm64-py312.zip` from Releases.)*
 - **Setup Manual (PDF)**: `CUSTOMER_INSTALL_GUIDE.pdf` (included inside the zip and attached to the release).
 
 ---
@@ -55,9 +59,12 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 3. **To Close**: Simply click the **`X` (Close)** button on the HACP application window and confirm. This automatically powers down the laser, closes the shutter, releases motor/camera drivers, and stops the background server cleanly.
 
 ### macOS (Simulation / Testing / Inspection)
-1. Extract the `.zip` archive.
-2. **Double-click `Start_HACP.command`**. *(Note: For files downloaded from a web browser, macOS Gatekeeper may block the first launch — click **Done**, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to `Start_HACP.command`.)*
-3. The standalone **HACP-PV Polarimeter** desktop window will open automatically. In the **Configuration** tab, enable **Simulation Mode** to run full virtualized instrument sequences. Close the window (`Cmd + Q` or red close button) to shut down cleanly.
+1. **Option A — One-Line Terminal Install (Recommended, skips browser Gatekeeper prompt)**:
+   Paste in macOS Terminal to download and extract the latest release directly onto your Desktop:
+   `curl -fsSL https://raw.githubusercontent.com/adelafrance/HACP-Software-Release/main/install-macos.sh | bash`
+2. **Option B — Browser `.zip` Download**:
+   Extract the `.zip` archive and double-click `Start_HACP.command`. *(If macOS Gatekeeper blocks the first launch of a browser download, click **Done**, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.)*
+3. Double-click **`Start_HACP.command`** to open the standalone **HACP-PV Polarimeter** desktop window. In the **Configuration** tab, enable **Simulation Mode** to run virtualized sequences. Close the window (`Cmd + Q` or red close button) to shut down cleanly.
 
 ---
 
