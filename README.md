@@ -71,10 +71,10 @@ All runtime databases, configuration overrides, and captured images are stored i
 
 ## 4. Updating to a Newer Version
 
-Because your Python environment (`.venv/`) and local data (`data/`) live alongside the application files rather than inside `app/`, updating takes only a few seconds and does not require re-downloading Python packages:
+Updates are automated and preserve your Python environment (`.venv/`) and local data (`data/`) without re-downloading packages:
 
-1. **Close HACP**: Click the **`X` (Close)** button on the HACP application window so no files are in use.
-2. **Extract the New Release**: Extract the updated `.zip` archive into a temporary folder (for example, inside `Downloads`).
-3. **Copy Contents Into Your Existing Folder**: Open the newly extracted `HACP-Field` folder, select **the items inside it** (`app`, `bootstrap.py`, `requirements-customer.txt`, `Start_HACP`, `CUSTOMER_INSTALL_GUIDE.pdf`), and copy/paste them **into** your existing `HACP-Field` folder — click **Replace** when prompted.
-   - *(macOS note: Copy the **items inside** `HACP-Field` into your existing `HACP-Field` folder rather than replacing the outer folder itself in Finder, so `data/` and `.venv/` remain untouched.)*
-4. **Launch Normally**: Double-click `Start_HACP.bat` (Windows) or `Start_HACP.command` (macOS). Your saved settings, historical sessions, and `.venv` environment are preserved automatically.
+1. **One-Click In-App Update (Recommended)**:
+   - On launch, HACP automatically checks for newer releases. When an update is available, a highlighted **`UPDATE AVAILABLE`** pill appears in the top header bar (you can also click **`CHECK UPDATES`** in the header at any time).
+   - Click the pill and confirm — HACP downloads the verified release, restarts the background server in ~5 seconds, and reloads the window automatically.
+2. **Standalone / Offline Update (`Update_HACP`)**:
+   - With HACP closed, double-click **`Update_HACP.bat`** (Windows) or **`Update_HACP.command`** (macOS) to download and install the latest release directly (or, if offline, automatically apply a newer `HACP-Field-*.zip` saved in your `Downloads` folder).
