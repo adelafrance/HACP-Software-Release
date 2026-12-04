@@ -35,14 +35,9 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 ### C. Omicron LuxX Laser (USB Serial)
 - Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
 
-### D. LibreHardwareMonitor (Optional — PC CPU / RAM / SSD Thermal Telemetry)
-- To enable PC thermal telemetry, download the latest **LibreHardwareMonitor** `.zip` from:
-  https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
-- Simply leave `LibreHardwareMonitor-net472.zip` in your Windows `Downloads` folder (or drop it into `HACP-Field\drivers\`). On launch, `Start_HACP.bat` automatically extracts it, pre-configures its port `8085` web server and system-tray mode, and starts it alongside HACP! *(If omitted, HACP still operates normally without PC thermal readings.)*
-
-### E. Python Runtime (Automatic or Manual)
-- On first launch, `Start_HACP.bat` (Windows) or `Start_HACP.command` (macOS) automatically sets up an isolated `.venv` using **Python 3.12** and installs all required Python packages (requires internet access on the **first run only**).
-- If your PC blocks PowerShell bootstrap scripts, install **Python 3.12 (64-bit)** manually from https://www.python.org/downloads/release/python-3128/ (check **"Add python.exe to PATH"**), then launch `Start_HACP.bat`.
+### D. Automatically Provisioned Components (No Manual Setup Needed)
+- **Python 3.12 & Runtime Packages**: Automatically provisioned inside an isolated `.venv` on first launch (requires internet access on the **first run only**). *(If corporate IT blocks PowerShell bootstrap scripts, install 64-bit Python 3.12 manually from https://www.python.org/downloads/release/python-3128/ with **"Add python.exe to PATH"** checked.)*
+- **PC Thermal Telemetry (`LibreHardwareMonitor`)**: Automatically downloaded into `drivers\LibreHardwareMonitor\`, configured for port `8085` + system-tray mode, and launched alongside HACP on Windows (approve the Windows Administrator prompt when asked so CPU/SSD temperatures can be read).
 
 ---
 
