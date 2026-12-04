@@ -15,27 +15,17 @@ Standalone, ready-to-run customer distribution of the **HACP-PV Polarimeter Oper
 ---
 
 
-## 1. System Prerequisites (Windows Instrument PC)
+## 1. Automated Hardware & Driver Setup (Windows Instrument PC)
 
-Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) PC, install the two vendor hardware drivers below. *(If you only want to run in **Simulation Mode** first, you can skip directly to Section 2.)*
+All Python libraries and hardware drivers are **automatically provisioned** by HACP on Windows 10/11 (64-bit) — no separate downloads are required when connected to the internet:
 
-### A. Allied Vision Camera Driver (Vimba X SDK)
-1. Download **Vimba X SDK for Windows (64-bit)** from Allied Vision:
-   https://www.alliedvision.com/en/products/software/vimba-x-sdk/
-2. Run the installer with standard **Camera / USB3 Vision Driver + Python GenTL** options enabled.
-3. Reboot Windows if prompted so the `GENICAM_GENTL64_PATH` environment variable and USB3 Vision driver register cleanly.
+- **Camera & Motor Hardware Drivers (`Allied Vision Vimba X` + `PEAK-System PCAN-Basic`)**: When `Start_HACP.bat` detects missing physical camera or CAN motor drivers, press **`Enter` (`Y`)** at the startup prompt (or click **`INSTALL DRIVERS`** in the HACP window header / double-click **`Install_Hardware_Drivers.bat`** anytime) to download and silently install both drivers with a single Windows Administrator (UAC) confirmation. *(On an office/simulation laptop without hardware, press **`S`** to skip permanently and run in Simulation Mode.)*
+- **Nanotec Motor Library (`nanotec_nanolib`)**: Pre-bundled inside HACP and installed offline automatically.
+- **Omicron LuxX Laser (USB Serial)**: Windows 10/11 automatically assigns a `COMx` port when plugged in (shown at HACP startup; set in the **Configuration** tab if different from `COM6`).
+- **Python 3.12 & Runtime Packages**: Automatically provisioned inside an isolated `.venv` on first launch. *(If corporate IT blocks PowerShell scripts, install 64-bit Python 3.12 manually from https://www.python.org/downloads/release/python-3128/ with **"Add python.exe to PATH"** checked.)*
+- **PC Thermal Telemetry (`LibreHardwareMonitor`)**: Automatically downloaded into `drivers\LibreHardwareMonitor\`, configured for port `8085` + system-tray mode, and launched alongside HACP on Windows.
 
-### B. PEAK-System CAN Bus Driver (for Nanotec Motor Controllers)
-1. Download **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** from PEAK-System:
-   https://www.peak-system.com/quick/DrvSetup
-2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver). *(The Nanotec `nanotec_nanolib` Python controller library is pre-bundled with HACP and installed automatically.)*
-
-### C. Omicron LuxX Laser (USB Serial)
-- Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
-
-### D. Automatically Provisioned Components (No Manual Setup Needed)
-- **Python 3.12 & Runtime Packages**: Automatically provisioned inside an isolated `.venv` on first launch (requires internet access on the **first run only**). *(If corporate IT blocks PowerShell bootstrap scripts, install 64-bit Python 3.12 manually from https://www.python.org/downloads/release/python-3128/ with **"Add python.exe to PATH"** checked.)*
-- **PC Thermal Telemetry (`LibreHardwareMonitor`)**: Automatically downloaded into `drivers\LibreHardwareMonitor\`, configured for port `8085` + system-tray mode, and launched alongside HACP on Windows (approve the Windows Administrator prompt when asked so CPU/SSD temperatures can be read).
+*(Optional offline fallback links for air-gapped PCs: Allied Vision Vimba X Win64 at https://www.alliedvision.com/en/products/software/vimba-x-sdk/ and PEAK-System Driver Setup at https://www.peak-system.com/quick/DrvSetup — place the downloaded `.exe`/`.zip` inside `drivers\` before running `Install_Hardware_Drivers.bat`.)*
 
 ---
 
