@@ -25,12 +25,10 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 2. Run the installer with standard **Camera / USB3 Vision Driver + Python GenTL** options enabled.
 3. Reboot Windows if prompted so the `GENICAM_GENTL64_PATH` environment variable and USB3 Vision driver register cleanly.
 
-### B. PEAK-System CAN Bus Driver & Nanotec NanoLib (Motor Controllers)
-1. **PEAK CAN Driver**: Download **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** and install with **PCAN-Basic** checked:
+### B. PEAK-System CAN Bus Driver (for Nanotec Motor Controllers)
+1. Download **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** from PEAK-System:
    https://www.peak-system.com/quick/DrvSetup
-2. **Nanotec NanoLib Python Library**: Download the **NanoLib (Python)** `.zip` package for Windows from Nanotec:
-   https://en.nanotec.com/products/9929-nanolib
-   Leave the downloaded `nanolib_python_*.zip` in your Windows `Downloads` folder (or drop it into the `HACP-Field\drivers\` folder) — `Start_HACP.bat` automatically detects it and installs the matching Python 3.12 wheel on launch.
+2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver). *(The Nanotec `nanotec_nanolib` Python controller library is pre-bundled inside `drivers\` and installed automatically by `Start_HACP.bat`.)*
 
 ### C. Omicron LuxX Laser (USB Serial)
 - Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
