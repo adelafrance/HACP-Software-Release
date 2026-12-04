@@ -35,13 +35,10 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 ### C. Omicron LuxX Laser (USB Serial)
 - Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
 
-### D. LibreHardwareMonitor (PC CPU / RAM / SSD Thermal Telemetry)
-1. Download the latest **LibreHardwareMonitor** `.zip` from:
-   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
-2. Extract to e.g. `C:\LibreHardwareMonitor\` and launch **`LibreHardwareMonitor.exe`** (approve Administrator prompt so hardware sensors can be read).
-3. In the top menu bar, enable:
-   - **Options → Remote Web Server → Run** *(listens locally on `http://localhost:8085`)*
-   - **Options → Minimize To Tray** & **Options → Run On Windows Startup**
+### D. LibreHardwareMonitor (Optional — PC CPU / RAM / SSD Thermal Telemetry)
+- To enable PC thermal telemetry, download the latest **LibreHardwareMonitor** `.zip` from:
+  https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
+- Simply leave `LibreHardwareMonitor-net472.zip` in your Windows `Downloads` folder (or drop it into `HACP-Field\drivers\`). On launch, `Start_HACP.bat` automatically extracts it, pre-configures its port `8085` web server and system-tray mode, and starts it alongside HACP! *(If omitted, HACP still operates normally without PC thermal readings.)*
 
 ### E. Python Runtime (Automatic or Manual)
 - On first launch, `Start_HACP.bat` (Windows) or `Start_HACP.command` (macOS) automatically sets up an isolated `.venv` using **Python 3.12** and installs all required Python packages (requires internet access on the **first run only**).
