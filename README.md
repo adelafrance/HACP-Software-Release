@@ -28,7 +28,7 @@ Before connecting physical polarimeter hardware on a new Windows 10/11 (64-bit) 
 ### B. PEAK-System CAN Bus Driver (for Nanotec Motor Controllers)
 1. Download **PEAK-System Device Driver Setup (`PeakOemDrv.exe`)** from PEAK-System:
    https://www.peak-system.com/quick/DrvSetup
-2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver). *(The Nanotec `nanotec_nanolib` Python controller library is pre-bundled inside `drivers\` and installed automatically by `Start_HACP.bat`.)*
+2. Run the installer and check **PCAN-Basic** (installs `PCANBasic.dll` in Windows alongside the PCAN-USB driver). *(The Nanotec `nanotec_nanolib` Python controller library is pre-bundled with HACP and installed automatically.)*
 
 ### C. Omicron LuxX Laser (USB Serial)
 - Windows 10/11 automatically installs the USB-Serial COM port driver when the laser is plugged in. Note the assigned `COMx` port (shown automatically during HACP startup or in Windows Device Manager) and set it in the **Configuration** tab if different from `COM6`.
